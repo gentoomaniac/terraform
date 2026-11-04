@@ -57,6 +57,18 @@ hosts = {
     }
   }
   "sto-vault-a1" = {}
+  "sto-vault-b1" = {
+    proxmox = {
+      vm_id         = 105
+      memory        = 4096
+      on_boot       = true
+      startup_order = 1
+      cpu = {
+        cores = 2
+        type  = "host"
+      }
+    }
+  }
   "sto-homeassistant-a1" = {
     proxmox = {
       vm_id         = 120
