@@ -2,7 +2,9 @@ terraform {
     backend "s3" {
         bucket   = "terraform-state"
         key      = "vault-infrastructure/terraform.tfstate"
-        endpoint = "http://minio.srv.gentoomaniac.net:9000"
+        endpoints = {
+             s3 = "http://minio.srv.gentoomaniac.net:9000"
+        }
         
         # Terraform requires a region, just give it a dummy value
         region   = "eu-west-3" 

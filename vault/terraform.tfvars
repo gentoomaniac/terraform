@@ -9,6 +9,13 @@ hosts = {
       cpu = {
         cores = 4
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 25, iothread = true },
+        { interface = "scsi1", datastore_id = "ssd1", size = 64, iothread = true },
+      ]
+      network_devices = [
+        { model = "e1000", firewall = true },
+      ]
     }
   }
   "sto-infra-a1" = {
@@ -25,6 +32,13 @@ hosts = {
         cores = 2
         type  = "host"
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi2", datastore_id = "ssd1", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
     }
   }
   "sto-coredns-a1" = {}
@@ -37,10 +51,62 @@ hosts = {
       cpu = {
         cores = 2
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
     }
   }
   "sto-grafana-a1" = {}
-  "sto-nzbget-a1"  = {}
+  "sto-nzbget-a1" = {
+    proxmox = {
+      vm_id         = 103
+      memory        = 8192
+      on_boot       = true
+      startup_order = 999
+      cpu = {
+        cores = 4
+        type  = "host"
+      }
+      agent = {
+        enabled = true
+      }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true },
+        { firewall = false, bridge = "vmbr1" },
+      ]
+    }
+  }
+    "sto-nzbget-b1" = {
+    proxmox = {
+      vm_id         = 113
+      memory        = 8192
+      on_boot       = true
+      startup_order = 999
+      cpu = {
+        cores = 4
+        type  = "host"
+      }
+      agent = {
+        enabled = true
+      }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true },
+        { firewall = false, bridge = "vmbr1" },
+      ]
+    }
+  }
   "sto-palworld-a1" = {
     proxmox = {
       vm_id         = 100
@@ -54,6 +120,13 @@ hosts = {
       agent = {
         enabled = true
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20, iothread = true },
+        { interface = "scsi1", datastore_id = "ssd1", size = 32 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
     }
   }
   "sto-vault-a1" = {}
@@ -67,6 +140,13 @@ hosts = {
         cores = 2
         type  = "host"
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
     }
   }
   "sto-homeassistant-a1" = {
@@ -79,6 +159,13 @@ hosts = {
         cores = 2
         type  = "host"
       }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "local-zfs", size = 20 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
     }
   }
 }

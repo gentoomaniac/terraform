@@ -31,6 +31,35 @@ resource "proxmox_virtual_environment_vm" "vault_smbios" {
     type    = "virtio"
   }
 
+  dynamic "disk" {
+    for_each = each.value.proxmox.disks
+    content {
+      interface    = disk.value.interface
+      datastore_id = disk.value.datastore_id
+      size         = disk.value.size
+      file_format  = disk.value.file_format
+      iothread     = disk.value.iothread
+      ssd          = disk.value.ssd
+      discard      = disk.value.discard
+      cache        = disk.value.cache
+      aio          = disk.value.aio
+      backup       = disk.value.backup
+      replicate    = disk.value.replicate
+    }
+  }
+
+  dynamic "network_device" {
+    for_each = each.value.proxmox.network_devices
+    content {
+      bridge   = network_device.value.bridge
+      model    = network_device.value.model
+      vlan_id  = network_device.value.vlan_id
+      firewall = network_device.value.firewall
+      enabled  = network_device.value.enabled
+      mtu      = network_device.value.mtu
+    }
+  }
+
   # Inject the AppRole credentials
   smbios {
     serial  = vault_approle_auth_backend_role.approles[each.key].role_id
@@ -44,9 +73,9 @@ resource "proxmox_virtual_environment_vm" "vault_smbios" {
     # 1. ABSOLUTELY NEVER delete this VM, even if removed from the code
     prevent_destroy = true
 
-    # 2. Never touch the disks, network, OS, or other sensitive settings
+    # 2. Never touch the OS or other sensitive settings
     ignore_changes = [
-      disk, network_device, operating_system, initialization, vga, clone, description, tags
+      operating_system, initialization, vga, clone, description, tags
     ]
   }
 

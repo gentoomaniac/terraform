@@ -29,6 +29,30 @@ variable "hosts" {
         timeout = optional(string, "15m")
         trim    = optional(bool, true)
       }))
+      # All disks of the VM, sorted by interface name as strings (scsi10 before scsi2).
+      # Defaults match the provider, except file_format (its qcow2 fails on ZFS).
+      disks = list(object({
+        interface    = string                  # e.g. "scsi0"
+        datastore_id = string                  # changing it moves the disk
+        size         = number                  # in GB, can only grow
+        file_format  = optional(string, "raw") # zfspool datastores only support raw
+        iothread     = optional(bool, false)
+        ssd          = optional(bool, false)
+        discard      = optional(string, "ignore")
+        cache        = optional(string, "none")
+        aio          = optional(string, "io_uring")
+        backup       = optional(bool, true)
+        replicate    = optional(bool, true)
+      }))
+      # All NICs of the VM; list position is the NIC index (net0, net1, ...).
+      network_devices = list(object({
+        bridge   = optional(string, "vmbr0")
+        model    = optional(string, "virtio")
+        vlan_id  = optional(number)
+        firewall = optional(bool, false)
+        enabled  = optional(bool, true)
+        mtu      = optional(number)
+      }))
     }))
   }))
 }
