@@ -61,30 +61,7 @@ hosts = {
     }
   }
   "sto-grafana-a1" = {}
-  "sto-nzbget-a1" = {
-    proxmox = {
-      vm_id         = 103
-      memory        = 8192
-      on_boot       = true
-      startup_order = 999
-      cpu = {
-        cores = 4
-        type  = "host"
-      }
-      agent = {
-        enabled = true
-      }
-      disks = [
-        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
-        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
-      ]
-      network_devices = [
-        { firewall = true },
-        { firewall = false, bridge = "vmbr1" },
-      ]
-    }
-  }
-    "sto-nzbget-b1" = {
+  "sto-nzbget-b1" = {
     proxmox = {
       vm_id         = 113
       memory        = 8192
@@ -162,6 +139,25 @@ hosts = {
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20 },
         { interface = "scsi1", datastore_id = "local-zfs", size = 20 },
+      ]
+      network_devices = [
+        { firewall = true },
+      ]
+    }
+  }
+   "sto-grafana-b1" = {
+    proxmox = {
+      vm_id         = 114
+      memory        = 8192
+      on_boot       = true
+      startup_order = 1
+      cpu = {
+        cores = 2
+        type  = "host"
+      }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi2", datastore_id = "ssd1", size = 100 },
       ]
       network_devices = [
         { firewall = true },
