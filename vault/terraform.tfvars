@@ -1,5 +1,11 @@
 hosts = {
   "sto-dockerhost-a1" = {}
+  # XPS 9570 laptop, run-puppet from ~/git/xps9570
+  "gentoobox" = {
+    roles     = []
+    domain    = "clients.gentoomaniac.net"
+    secret_id = true
+  }
   "sto-dev-a1" = {
     proxmox = {
       vm_id         = 102

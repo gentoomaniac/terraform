@@ -15,6 +15,10 @@ variable "hosts" {
   type = map(object({
     roles          = optional(list(string))
     extra_policies = optional(list(string), [])
+    # Domain of the FQDN (role and policy names), when it isn't var.domain
+    domain = optional(string)
+    # Generate an AppRole secret ID in Terraform; always done for Proxmox VMs
+    secret_id = optional(bool, false)
     proxmox = optional(object({
       vm_id         = number
       memory        = number
@@ -65,6 +69,8 @@ locals {
       roles          = config.roles != null ? config.roles : [split("-", hostname)[1]]
       extra_policies = config.extra_policies
       proxmox        = config.proxmox
+      fqdn           = "${hostname}.${coalesce(config.domain, var.domain)}"
+      secret_id      = config.secret_id || config.proxmox != null
     }
   }
 

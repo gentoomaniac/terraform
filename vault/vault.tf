@@ -78,14 +78,14 @@ resource "vault_policy" "puppet_roles" {
 data "vault_policy_document" "puppet_fqdns" {
   for_each = local.computed_hosts
   rule {
-    path         = "puppet/data/fqdn/${each.key}.${var.domain}/*"
+    path         = "puppet/data/fqdn/${each.value.fqdn}/*"
     capabilities = ["read"]
   }
 }
 
 resource "vault_policy" "puppet_fqdns" {
   for_each = local.computed_hosts
-  name     = "${each.key}.${var.domain}"
+  name     = each.value.fqdn
   policy   = data.vault_policy_document.puppet_fqdns[each.key].hcl
 }
 
@@ -94,25 +94,37 @@ resource "vault_policy" "puppet_fqdns" {
 # ==========================================
 
 resource "vault_approle_auth_backend_role" "approles" {
-  for_each       = local.computed_hosts
-  role_name      = "${each.key}.${var.domain}"
+  for_each  = local.computed_hosts
+  role_name = each.value.fqdn
 
   # Concatenates puppet-common, any role-specific policies, the FQDN policy, and extra policies
   token_policies = concat(
     ["puppet-common"],
     [for role in each.value.roles : "puppet-role-${role}"],
-    ["${each.key}.${var.domain}"],
+    [each.value.fqdn],
     each.value.extra_policies
   )
 }
 
 # ==========================================
 # GENERATE APPROLE SECRET IDs
-# (Only for machines managed by Proxmox)
+# (Proxmox VMs get theirs through SMBIOS, other hosts with secret_id = true read
+# them from the approle_credentials output)
 # ==========================================
 resource "vault_approle_auth_backend_role_secret_id" "secrets" {
-  for_each  = { for k, v in local.computed_hosts : k => v if v.proxmox != null }
+  for_each = { for k, v in local.computed_hosts : k => v if v.secret_id }
 
   backend   = "approle"
   role_name = vault_approle_auth_backend_role.approles[each.key].role_name
+}
+
+# terraform output -json approle_credentials | jq -r '.["<host>"].role_id'
+output "approle_credentials" {
+  sensitive = true
+  value = {
+    for k, v in vault_approle_auth_backend_role_secret_id.secrets : k => {
+      role_id   = vault_approle_auth_backend_role.approles[k].role_id
+      secret_id = v.secret_id
+    }
+  }
 }
