@@ -68,6 +68,11 @@ hosts = {
     }
   }
   "sto-grafana-a1" = {}
+  # physical Lenovo, not on Proxmox: role_id and secret_id from the approle_credentials output
+  # go to /etc/vault_role_id and /etc/vault_secret_id when it is installed
+  "sto-plex-a1" = {
+    secret_id = true
+  }
   "sto-nzbget-b1" = {
     proxmox = {
       vm_id         = 113

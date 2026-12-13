@@ -7,7 +7,7 @@
 # ==========================================
 
 locals {
-  new_hosts      = ["gentoobox"]
+  new_hosts      = ["gentoobox", "sto-plex-a1"]
   imported_hosts = { for k, v in local.computed_hosts : k => v if !contains(local.new_hosts, k) }
 }
 
