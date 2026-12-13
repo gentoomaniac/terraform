@@ -4,6 +4,12 @@ variable "domain" {
   default     = "sto.gentoomaniac.net"
 }
 
+variable "approle_token_ttl" {
+  description = "TTL and max TTL of AppRole tokens in seconds; a token is used for one Puppet run"
+  type        = number
+  default     = 1800
+}
+
 variable "pve_node" {
   description = "The default Proxmox node"
   type        = string

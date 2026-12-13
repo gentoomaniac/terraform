@@ -9,6 +9,8 @@ resource "vault_github_user" "gentoomaniac" {
 resource "vault_approle_auth_backend_role" "approle_bootstrap" {
   role_name      = "bootstrap"
   token_policies = ["puppet-common"]
+  token_ttl      = var.approle_token_ttl
+  token_max_ttl  = var.approle_token_ttl
 }
 
 data "vault_policy_document" "puppet_bootstrap" {
@@ -94,8 +96,10 @@ resource "vault_policy" "puppet_fqdns" {
 # ==========================================
 
 resource "vault_approle_auth_backend_role" "approles" {
-  for_each  = local.computed_hosts
-  role_name = each.value.fqdn
+  for_each      = local.computed_hosts
+  role_name     = each.value.fqdn
+  token_ttl     = var.approle_token_ttl
+  token_max_ttl = var.approle_token_ttl
 
   # Concatenates puppet-common, any role-specific policies, the FQDN policy, and extra policies
   token_policies = concat(
