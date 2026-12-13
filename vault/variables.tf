@@ -34,11 +34,14 @@ variable "hosts" {
         cores = number
         type  = optional(string, "qemu64")
       }))
+      # Puppet installs qemu-guest-agent on every VM. The provider waits up to timeout for the
+      # agent to report the VM's IPs, so keep it short: a VM without an answering agent then
+      # stalls plan and apply for 30s instead of 15m.
       agent = optional(object({
-        enabled = bool
-        timeout = optional(string, "15m")
+        enabled = optional(bool, true)
+        timeout = optional(string, "30s")
         trim    = optional(bool, true)
-      }))
+      }), {})
       # All disks of the VM, sorted by interface name as strings (scsi10 before scsi2).
       # Defaults match the provider, except file_format (its qcow2 fails on ZFS).
       disks = list(object({

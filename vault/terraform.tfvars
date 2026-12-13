@@ -78,9 +78,6 @@ hosts = {
         cores = 4
         type  = "host"
       }
-      agent = {
-        enabled = true
-      }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20 },
         { interface = "scsi1", datastore_id = "ssd1", size = 5 },
@@ -100,9 +97,6 @@ hosts = {
       cpu = {
         cores = 4
         type  = "host"
-      }
-      agent = {
-        enabled = true
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20, iothread = true },

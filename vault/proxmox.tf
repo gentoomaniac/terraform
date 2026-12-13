@@ -25,9 +25,9 @@ resource "proxmox_virtual_environment_vm" "vault_smbios" {
   }
 
   agent {
-    enabled = try(each.value.proxmox.agent.enabled, false)
-    timeout = try(each.value.proxmox.agent.timeout, "15m")
-    trim    = try(each.value.proxmox.agent.trim, true)
+    enabled = each.value.proxmox.agent.enabled
+    timeout = each.value.proxmox.agent.timeout
+    trim    = each.value.proxmox.agent.trim
     type    = "virtio"
   }
 
