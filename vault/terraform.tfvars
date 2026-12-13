@@ -9,7 +9,7 @@ hosts = {
   "sto-dev-a1" = {
     proxmox = {
       vm_id         = 102
-      memory        = 8192
+      memory        = 16384
       on_boot       = true
       startup_order = 99
       cpu = {
@@ -17,10 +17,11 @@ hosts = {
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 25, iothread = true },
-        { interface = "scsi1", datastore_id = "ssd1", size = 64, iothread = true },
+        { interface = "scsi1", datastore_id = "ssd1", size = 260, iothread = true },
       ]
       network_devices = [
         { model = "e1000", firewall = true },
+        { firewall = true, bridge = "vmbr1" },
       ]
     }
   }
@@ -40,7 +41,7 @@ hosts = {
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20 },
-        { interface = "scsi2", datastore_id = "ssd1", size = 5 },
+        { interface = "scsi2", datastore_id = "local-zfs", size = 5 },
       ]
       network_devices = [
         { firewall = true },
@@ -59,7 +60,7 @@ hosts = {
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20 },
-        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+        { interface = "scsi1", datastore_id = "local-zfs", size = 5 },
       ]
       network_devices = [
         { firewall = true },
@@ -105,7 +106,7 @@ hosts = {
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20, iothread = true },
-        { interface = "scsi1", datastore_id = "ssd1", size = 32 },
+        { interface = "scsi1", datastore_id = "local-zfs", size = 32 },
       ]
       network_devices = [
         { firewall = true },
@@ -125,7 +126,7 @@ hosts = {
       }
       disks = [
         { interface = "scsi0", datastore_id = "nvme0", size = 20 },
-        { interface = "scsi1", datastore_id = "ssd1", size = 5 },
+        { interface = "scsi1", datastore_id = "local-zfs", size = 5 },
       ]
       network_devices = [
         { firewall = true },
