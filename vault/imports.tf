@@ -3,12 +3,13 @@
 # The state in MinIO was overwritten with a pre-March local state. These blocks import
 # everything that exists in Vault and Proxmox into an emptied state. Secret IDs can't be
 # imported; Terraform creates new ones and writes them to the VMs' SMBIOS.
-# Hosts added after the rebuild don't exist yet: list them in new_hosts.
+# Hosts and roles added after the rebuild don't exist yet: list them in new_hosts and new_roles.
 # ==========================================
 
 locals {
-  new_hosts      = ["gentoobox", "sto-plex-a1"]
+  new_hosts      = ["gentoobox", "sto-plex-a1", "sto-dmz-a1"]
   imported_hosts = { for k, v in local.computed_hosts : k => v if !contains(local.new_hosts, k) }
+  new_roles      = ["dmz"]
 }
 
 import {
@@ -32,7 +33,7 @@ import {
 }
 
 import {
-  for_each = local.roles
+  for_each = setsubtract(local.roles, local.new_roles)
   to       = vault_policy.puppet_roles[each.key]
   id       = "puppet-role-${each.key}"
 }

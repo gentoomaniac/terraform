@@ -59,12 +59,14 @@ variable "hosts" {
       }))
       # All NICs of the VM; list position is the NIC index (net0, net1, ...).
       network_devices = list(object({
-        bridge   = optional(string, "vmbr0")
-        model    = optional(string, "virtio")
-        vlan_id  = optional(number)
-        firewall = optional(bool, false)
-        enabled  = optional(bool, true)
-        mtu      = optional(number)
+        bridge  = optional(string, "vmbr0")
+        model   = optional(string, "virtio")
+        vlan_id = optional(number)
+        # unset: Proxmox picks one; set it when Puppet needs the MAC before the VM exists
+        mac_address = optional(string)
+        firewall    = optional(bool, false)
+        enabled     = optional(bool, true)
+        mtu         = optional(number)
       }))
     }))
   }))

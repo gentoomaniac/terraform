@@ -51,12 +51,13 @@ resource "proxmox_virtual_environment_vm" "vault_smbios" {
   dynamic "network_device" {
     for_each = each.value.proxmox.network_devices
     content {
-      bridge   = network_device.value.bridge
-      model    = network_device.value.model
-      vlan_id  = network_device.value.vlan_id
-      firewall = network_device.value.firewall
-      enabled  = network_device.value.enabled
-      mtu      = network_device.value.mtu
+      bridge      = network_device.value.bridge
+      model       = network_device.value.model
+      vlan_id     = network_device.value.vlan_id
+      mac_address = network_device.value.mac_address
+      firewall    = network_device.value.firewall
+      enabled     = network_device.value.enabled
+      mtu         = network_device.value.mtu
     }
   }
 

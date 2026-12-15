@@ -49,6 +49,27 @@ hosts = {
     }
   }
   "sto-coredns-a1" = {}
+  # DMZ (VLAN 107) for public services, Puppet role dmz. Installed on the LAN first (PXE stays
+  # out of the DMZ), then vlan_id = 107 is added together with its static address.
+  "sto-dmz-a1" = {
+    proxmox = {
+      vm_id         = 130
+      memory        = 2048
+      on_boot       = true
+      startup_order = 999
+      cpu = {
+        cores = 2
+        type  = "host"
+      }
+      disks = [
+        { interface = "scsi0", datastore_id = "nvme0", size = 20 },
+        { interface = "scsi1", datastore_id = "local-zfs", size = 5 },
+      ]
+      network_devices = [
+        { firewall = true, mac_address = "BC:24:11:EE:B9:E4" },
+      ]
+    }
+  }
   "sto-coredns-c1" = {
     proxmox = {
       vm_id         = 109
