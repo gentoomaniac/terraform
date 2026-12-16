@@ -172,7 +172,7 @@ hosts = {
       ]
     }
   }
-   "sto-grafana-b1" = {
+  "sto-grafana-b1" = {
     proxmox = {
       vm_id         = 114
       memory        = 8192
