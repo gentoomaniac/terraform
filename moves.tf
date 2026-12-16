@@ -109,3 +109,12 @@ moved {
   from = vault_policy.puppet_role_vault
   to   = vault_policy.puppet_roles["vault"]
 }
+# ==========================================
+# VM MOVES
+# ==========================================
+# Renamed from vault_smbios, which dates from when the resource only wrote the AppRole
+# credentials into the SMBIOS fields. Drop this once the move is applied.
+moved {
+  from = proxmox_virtual_environment_vm.vault_smbios
+  to   = proxmox_virtual_environment_vm.host
+}

@@ -1,4 +1,4 @@
-resource "proxmox_virtual_environment_vm" "vault_smbios" {
+resource "proxmox_virtual_environment_vm" "host" {
   for_each = { for hostname, config in local.computed_hosts : hostname => config if config.proxmox != null }
 
   node_name = var.pve_node

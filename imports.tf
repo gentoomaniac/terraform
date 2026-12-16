@@ -52,6 +52,6 @@ import {
 
 import {
   for_each = { for k, v in local.imported_hosts : k => v if v.proxmox != null }
-  to       = proxmox_virtual_environment_vm.vault_smbios[each.key]
+  to       = proxmox_virtual_environment_vm.host[each.key]
   id       = "${var.pve_node}/${each.value.proxmox.vm_id}"
 }
